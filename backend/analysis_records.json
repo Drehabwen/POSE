@@ -1,0 +1,624 @@
+[
+  {
+    "id": "40374ea0-e67f-444d-a310-3dcae5dc5d79",
+    "created_at": "2026-02-23T10:46:09.377160",
+    "keypoints": [
+      {
+        "name": "nose",
+        "x": 0.5,
+        "y": 0.1,
+        "confidence": 0.9
+      },
+      {
+        "name": "left_shoulder",
+        "x": 0.4,
+        "y": 0.3,
+        "confidence": 0.9
+      },
+      {
+        "name": "right_shoulder",
+        "x": 0.6,
+        "y": 0.3,
+        "confidence": 0.9
+      },
+      {
+        "name": "left_hip",
+        "x": 0.4,
+        "y": 0.6,
+        "confidence": 0.9
+      },
+      {
+        "name": "right_hip",
+        "x": 0.6,
+        "y": 0.6,
+        "confidence": 0.9
+      }
+    ],
+    "angles": {
+      "neck_angle": 180.0,
+      "shoulder_level_angle": 0.0,
+      "spine_curvature": 180.0,
+      "pelvic_tilt": 0.0,
+      "knee_angle_left": 0,
+      "knee_angle_right": 0
+    },
+    "score": 7,
+    "suggestion": "## 📊 体态评估报告\n\n### 🎯 综合评分：7/10\n\n### ⚠️ 需要关注的问题\n- 头部存在前倾现象，建议注意日常姿势\n\n### 💡 改善建议\n1. 每天进行5-10分钟的伸展运动\n2. 注意日常姿势，避免长时间保持同一姿势\n3. 建议进行专业的体态评估\n\n### 📅 建议复查周期\n建议每周评估一次，持续关注体态变化。",
+    "issues": [
+      {
+        "type": "head_forward",
+        "severity": "high",
+        "description": "头部前倾严重 (180.0°)，建议及时矫正"
+      }
+    ],
+    "meta": {
+      "analysis_time_ms": 5,
+      "model_version": "1.0.0"
+    }
+  },
+  {
+    "id": "a45277d1-9d43-4d2d-ae01-489df8d58d6f",
+    "created_at": "2026-02-23T10:47:21.323448",
+    "keypoints": [
+      {
+        "name": "nose",
+        "x": 0.5,
+        "y": 0.1,
+        "confidence": 0.9
+      },
+      {
+        "name": "left_shoulder",
+        "x": 0.4,
+        "y": 0.3,
+        "confidence": 0.9
+      },
+      {
+        "name": "right_shoulder",
+        "x": 0.6,
+        "y": 0.3,
+        "confidence": 0.9
+      },
+      {
+        "name": "left_hip",
+        "x": 0.4,
+        "y": 0.6,
+        "confidence": 0.9
+      },
+      {
+        "name": "right_hip",
+        "x": 0.6,
+        "y": 0.6,
+        "confidence": 0.9
+      }
+    ],
+    "angles": {
+      "neck_angle": 180.0,
+      "shoulder_level_angle": 0.0,
+      "spine_curvature": 180.0,
+      "pelvic_tilt": 0.0,
+      "knee_angle_left": 0,
+      "knee_angle_right": 0
+    },
+    "score": 7,
+    "suggestion": "## 📊 体态评估报告\n\n### 🎯 综合评分：7/10\n\n### ⚠️ 需要关注的问题\n- 头部存在前倾现象，建议注意日常姿势\n\n### 💡 改善建议\n1. 每天进行5-10分钟的伸展运动\n2. 注意日常姿势，避免长时间保持同一姿势\n3. 建议进行专业的体态评估\n\n### 📅 建议复查周期\n建议每周评估一次，持续关注体态变化。",
+    "issues": [
+      {
+        "type": "head_forward",
+        "severity": "high",
+        "description": "头部前倾严重 (180.0°)，建议及时矫正"
+      }
+    ],
+    "meta": {
+      "analysis_time_ms": 0,
+      "model_version": "1.0.0"
+    }
+  },
+  {
+    "id": "b5a794b6-e18a-46da-b0a0-d095a524169c",
+    "created_at": "2026-02-23T11:16:44.009513",
+    "keypoints": [
+      {
+        "name": "nose",
+        "x": 0.5,
+        "y": 0.1,
+        "confidence": 0.9
+      },
+      {
+        "name": "left_shoulder",
+        "x": 0.4,
+        "y": 0.3,
+        "confidence": 0.9
+      },
+      {
+        "name": "right_shoulder",
+        "x": 0.6,
+        "y": 0.3,
+        "confidence": 0.9
+      },
+      {
+        "name": "left_hip",
+        "x": 0.4,
+        "y": 0.6,
+        "confidence": 0.9
+      },
+      {
+        "name": "right_hip",
+        "x": 0.6,
+        "y": 0.6,
+        "confidence": 0.9
+      }
+    ],
+    "angles": {
+      "neck_angle": 180.0,
+      "shoulder_level_angle": 0.0,
+      "spine_curvature": 180.0,
+      "pelvic_tilt": 0.0,
+      "knee_angle_left": 0,
+      "knee_angle_right": 0
+    },
+    "score": 7,
+    "suggestion": "## 📊 体态评估报告\n\n### 🎯 综合评分：7/10\n\n### ⚠️ 需要关注的问题\n- 头部存在前倾现象，建议注意日常姿势\n\n### 💡 改善建议\n1. 每天进行5-10分钟的伸展运动\n2. 注意日常姿势，避免长时间保持同一姿势\n3. 建议进行专业的体态评估\n\n### 📅 建议复查周期\n建议每周评估一次，持续关注体态变化。",
+    "issues": [
+      {
+        "type": "head_forward",
+        "severity": "high",
+        "description": "头部前倾严重 (180.0°)，建议及时矫正"
+      }
+    ],
+    "meta": {
+      "analysis_time_ms": 0,
+      "model_version": "1.0.0"
+    }
+  },
+  {
+    "id": "b2efac98-7421-42b4-a20d-2d8687ec41db",
+    "created_at": "2026-02-23T11:16:44.020554",
+    "keypoints": [
+      {
+        "name": "nose",
+        "x": 0.5,
+        "y": 0.1,
+        "confidence": 0.9
+      }
+    ],
+    "angles": {
+      "neck_angle": 78.7,
+      "shoulder_level_angle": 0.0,
+      "spine_curvature": 0,
+      "pelvic_tilt": 0.0,
+      "knee_angle_left": 0,
+      "knee_angle_right": 0
+    },
+    "score": 4,
+    "suggestion": "## 📊 体态评估报告\n\n### 🎯 综合评分：4/10\n\n### ⚠️ 需要关注的问题\n- 头部存在前倾现象，建议注意日常姿势\n- 脊柱存在一定曲度，建议进行核心力量训练\n\n### 💡 改善建议\n1. 每天进行5-10分钟的伸展运动\n2. 注意日常姿势，避免长时间保持同一姿势\n3. 建议进行专业的体态评估\n\n### 📅 建议复查周期\n建议每周评估一次，持续关注体态变化。",
+    "issues": [
+      {
+        "type": "head_forward",
+        "severity": "high",
+        "description": "头部前倾严重 (78.7°)，建议及时矫正"
+      },
+      {
+        "type": "spine_curvature",
+        "severity": "high",
+        "description": "脊柱曲度异常 (0°)"
+      }
+    ],
+    "meta": {
+      "analysis_time_ms": 0,
+      "model_version": "1.0.0"
+    }
+  },
+  {
+    "id": "1af32c42-3e4a-4cd3-b689-64e3cd1c48b7",
+    "created_at": "2026-02-23T11:16:44.067100",
+    "keypoints": [],
+    "angles": {
+      "neck_angle": 0,
+      "shoulder_level_angle": 0.0,
+      "spine_curvature": 0,
+      "pelvic_tilt": 0.0,
+      "knee_angle_left": 0,
+      "knee_angle_right": 0
+    },
+    "score": 7,
+    "suggestion": "## 📊 体态评估报告\n\n### 🎯 综合评分：7/10\n\n### ⚠️ 需要关注的问题\n- 脊柱存在一定曲度，建议进行核心力量训练\n\n### 💡 改善建议\n1. 每天进行5-10分钟的伸展运动\n2. 注意日常姿势，避免长时间保持同一姿势\n3. 建议进行专业的体态评估\n\n### 📅 建议复查周期\n建议每周评估一次，持续关注体态变化。",
+    "issues": [
+      {
+        "type": "spine_curvature",
+        "severity": "high",
+        "description": "脊柱曲度异常 (0°)"
+      }
+    ],
+    "meta": {
+      "analysis_time_ms": 0,
+      "model_version": "1.0.0"
+    }
+  },
+  {
+    "id": "acfe6659-2985-4fba-b10c-6a416f19c418",
+    "created_at": "2026-02-23T11:16:44.073685",
+    "keypoints": [
+      {
+        "name": "nose",
+        "x": 0.5,
+        "y": 0.1,
+        "confidence": 0.9
+      },
+      {
+        "name": "left_shoulder",
+        "x": 0.4,
+        "y": 0.3,
+        "confidence": 0.9
+      },
+      {
+        "name": "right_shoulder",
+        "x": 0.6,
+        "y": 0.3,
+        "confidence": 0.9
+      },
+      {
+        "name": "left_hip",
+        "x": 0.4,
+        "y": 0.6,
+        "confidence": 0.9
+      },
+      {
+        "name": "right_hip",
+        "x": 0.6,
+        "y": 0.6,
+        "confidence": 0.9
+      }
+    ],
+    "angles": {
+      "neck_angle": 180.0,
+      "shoulder_level_angle": 0.0,
+      "spine_curvature": 180.0,
+      "pelvic_tilt": 0.0,
+      "knee_angle_left": 0,
+      "knee_angle_right": 0
+    },
+    "score": 7,
+    "suggestion": "## 📊 体态评估报告\n\n### 🎯 综合评分：7/10\n\n### ⚠️ 需要关注的问题\n- 头部存在前倾现象，建议注意日常姿势\n\n### 💡 改善建议\n1. 每天进行5-10分钟的伸展运动\n2. 注意日常姿势，避免长时间保持同一姿势\n3. 建议进行专业的体态评估\n\n### 📅 建议复查周期\n建议每周评估一次，持续关注体态变化。",
+    "issues": [
+      {
+        "type": "head_forward",
+        "severity": "high",
+        "description": "头部前倾严重 (180.0°)，建议及时矫正"
+      }
+    ],
+    "meta": {
+      "analysis_time_ms": 0,
+      "model_version": "1.0.0"
+    }
+  },
+  {
+    "id": "67d7b970-fa86-4bf8-8363-6fdcce8f0310",
+    "created_at": "2026-02-23T11:16:44.077667",
+    "keypoints": [
+      {
+        "name": "nose",
+        "x": 0.5,
+        "y": 0.1,
+        "confidence": 0.9
+      }
+    ],
+    "angles": {
+      "neck_angle": 78.7,
+      "shoulder_level_angle": 0.0,
+      "spine_curvature": 0,
+      "pelvic_tilt": 0.0,
+      "knee_angle_left": 0,
+      "knee_angle_right": 0
+    },
+    "score": 4,
+    "suggestion": "## 📊 体态评估报告\n\n### 🎯 综合评分：4/10\n\n### ⚠️ 需要关注的问题\n- 头部存在前倾现象，建议注意日常姿势\n- 脊柱存在一定曲度，建议进行核心力量训练\n\n### 💡 改善建议\n1. 每天进行5-10分钟的伸展运动\n2. 注意日常姿势，避免长时间保持同一姿势\n3. 建议进行专业的体态评估\n\n### 📅 建议复查周期\n建议每周评估一次，持续关注体态变化。",
+    "issues": [
+      {
+        "type": "head_forward",
+        "severity": "high",
+        "description": "头部前倾严重 (78.7°)，建议及时矫正"
+      },
+      {
+        "type": "spine_curvature",
+        "severity": "high",
+        "description": "脊柱曲度异常 (0°)"
+      }
+    ],
+    "meta": {
+      "analysis_time_ms": 0,
+      "model_version": "1.0.0"
+    }
+  },
+  {
+    "id": "8aeaa50a-50be-4e7a-bd62-e3afc4e22dc8",
+    "created_at": "2026-02-23T11:16:44.082768",
+    "keypoints": [
+      {
+        "name": "nose",
+        "x": 0.5,
+        "y": 0.1,
+        "confidence": 0.9
+      }
+    ],
+    "angles": {
+      "neck_angle": 78.7,
+      "shoulder_level_angle": 0.0,
+      "spine_curvature": 0,
+      "pelvic_tilt": 0.0,
+      "knee_angle_left": 0,
+      "knee_angle_right": 0
+    },
+    "score": 4,
+    "suggestion": "## 📊 体态评估报告\n\n### 🎯 综合评分：4/10\n\n### ⚠️ 需要关注的问题\n- 头部存在前倾现象，建议注意日常姿势\n- 脊柱存在一定曲度，建议进行核心力量训练\n\n### 💡 改善建议\n1. 每天进行5-10分钟的伸展运动\n2. 注意日常姿势，避免长时间保持同一姿势\n3. 建议进行专业的体态评估\n\n### 📅 建议复查周期\n建议每周评估一次，持续关注体态变化。",
+    "issues": [
+      {
+        "type": "head_forward",
+        "severity": "high",
+        "description": "头部前倾严重 (78.7°)，建议及时矫正"
+      },
+      {
+        "type": "spine_curvature",
+        "severity": "high",
+        "description": "脊柱曲度异常 (0°)"
+      }
+    ],
+    "meta": {
+      "analysis_time_ms": 0,
+      "model_version": "1.0.0"
+    }
+  },
+  {
+    "id": "9e248042-7ae4-4917-865f-ce79b1715241",
+    "created_at": "2026-02-23T11:22:49.270675",
+    "keypoints": [
+      {
+        "name": "nose",
+        "x": 0.5,
+        "y": 0.1,
+        "confidence": 0.9
+      },
+      {
+        "name": "left_shoulder",
+        "x": 0.4,
+        "y": 0.3,
+        "confidence": 0.9
+      },
+      {
+        "name": "right_shoulder",
+        "x": 0.6,
+        "y": 0.3,
+        "confidence": 0.9
+      },
+      {
+        "name": "left_hip",
+        "x": 0.4,
+        "y": 0.6,
+        "confidence": 0.9
+      },
+      {
+        "name": "right_hip",
+        "x": 0.6,
+        "y": 0.6,
+        "confidence": 0.9
+      }
+    ],
+    "angles": {
+      "neck_angle": 180.0,
+      "shoulder_level_angle": 0.0,
+      "spine_curvature": 180.0,
+      "pelvic_tilt": 0.0,
+      "knee_angle_left": 0,
+      "knee_angle_right": 0
+    },
+    "score": 7,
+    "suggestion": "## 📊 体态评估报告\n\n### 🎯 综合评分：7/10\n\n### ⚠️ 需要关注的问题\n- 头部存在前倾现象，建议注意日常姿势\n\n### 💡 改善建议\n1. 每天进行5-10分钟的伸展运动\n2. 注意日常姿势，避免长时间保持同一姿势\n3. 建议进行专业的体态评估\n\n### 📅 建议复查周期\n建议每周评估一次，持续关注体态变化。",
+    "issues": [
+      {
+        "type": "head_forward",
+        "severity": "high",
+        "description": "头部前倾严重 (180.0°)，建议及时矫正"
+      }
+    ],
+    "meta": {
+      "analysis_time_ms": 0,
+      "model_version": "1.0.0"
+    }
+  },
+  {
+    "id": "4e498b1b-6ddf-4ba4-8cc8-2482cb595183",
+    "created_at": "2026-02-23T11:22:49.288115",
+    "keypoints": [
+      {
+        "name": "nose",
+        "x": 0.5,
+        "y": 0.1,
+        "confidence": 0.9
+      }
+    ],
+    "angles": {
+      "neck_angle": 78.7,
+      "shoulder_level_angle": 0.0,
+      "spine_curvature": 0,
+      "pelvic_tilt": 0.0,
+      "knee_angle_left": 0,
+      "knee_angle_right": 0
+    },
+    "score": 4,
+    "suggestion": "## 📊 体态评估报告\n\n### 🎯 综合评分：4/10\n\n### ⚠️ 需要关注的问题\n- 头部存在前倾现象，建议注意日常姿势\n- 脊柱存在一定曲度，建议进行核心力量训练\n\n### 💡 改善建议\n1. 每天进行5-10分钟的伸展运动\n2. 注意日常姿势，避免长时间保持同一姿势\n3. 建议进行专业的体态评估\n\n### 📅 建议复查周期\n建议每周评估一次，持续关注体态变化。",
+    "issues": [
+      {
+        "type": "head_forward",
+        "severity": "high",
+        "description": "头部前倾严重 (78.7°)，建议及时矫正"
+      },
+      {
+        "type": "spine_curvature",
+        "severity": "high",
+        "description": "脊柱曲度异常 (0°)"
+      }
+    ],
+    "meta": {
+      "analysis_time_ms": 0,
+      "model_version": "1.0.0"
+    }
+  },
+  {
+    "id": "7bc847a3-8443-4a6e-967a-15acd282ce51",
+    "created_at": "2026-02-23T11:22:49.335485",
+    "keypoints": [],
+    "angles": {
+      "neck_angle": 0,
+      "shoulder_level_angle": 0.0,
+      "spine_curvature": 0,
+      "pelvic_tilt": 0.0,
+      "knee_angle_left": 0,
+      "knee_angle_right": 0
+    },
+    "score": 7,
+    "suggestion": "## 📊 体态评估报告\n\n### 🎯 综合评分：7/10\n\n### ⚠️ 需要关注的问题\n- 脊柱存在一定曲度，建议进行核心力量训练\n\n### 💡 改善建议\n1. 每天进行5-10分钟的伸展运动\n2. 注意日常姿势，避免长时间保持同一姿势\n3. 建议进行专业的体态评估\n\n### 📅 建议复查周期\n建议每周评估一次，持续关注体态变化。",
+    "issues": [
+      {
+        "type": "spine_curvature",
+        "severity": "high",
+        "description": "脊柱曲度异常 (0°)"
+      }
+    ],
+    "meta": {
+      "analysis_time_ms": 0,
+      "model_version": "1.0.0"
+    }
+  },
+  {
+    "id": "f7c79601-4895-4ade-8a61-6eedb2c6fcf3",
+    "created_at": "2026-02-23T11:22:49.349174",
+    "keypoints": [
+      {
+        "name": "nose",
+        "x": 0.5,
+        "y": 0.1,
+        "confidence": 0.9
+      },
+      {
+        "name": "left_shoulder",
+        "x": 0.4,
+        "y": 0.3,
+        "confidence": 0.9
+      },
+      {
+        "name": "right_shoulder",
+        "x": 0.6,
+        "y": 0.3,
+        "confidence": 0.9
+      },
+      {
+        "name": "left_hip",
+        "x": 0.4,
+        "y": 0.6,
+        "confidence": 0.9
+      },
+      {
+        "name": "right_hip",
+        "x": 0.6,
+        "y": 0.6,
+        "confidence": 0.9
+      }
+    ],
+    "angles": {
+      "neck_angle": 180.0,
+      "shoulder_level_angle": 0.0,
+      "spine_curvature": 180.0,
+      "pelvic_tilt": 0.0,
+      "knee_angle_left": 0,
+      "knee_angle_right": 0
+    },
+    "score": 7,
+    "suggestion": "## 📊 体态评估报告\n\n### 🎯 综合评分：7/10\n\n### ⚠️ 需要关注的问题\n- 头部存在前倾现象，建议注意日常姿势\n\n### 💡 改善建议\n1. 每天进行5-10分钟的伸展运动\n2. 注意日常姿势，避免长时间保持同一姿势\n3. 建议进行专业的体态评估\n\n### 📅 建议复查周期\n建议每周评估一次，持续关注体态变化。",
+    "issues": [
+      {
+        "type": "head_forward",
+        "severity": "high",
+        "description": "头部前倾严重 (180.0°)，建议及时矫正"
+      }
+    ],
+    "meta": {
+      "analysis_time_ms": 1,
+      "model_version": "1.0.0"
+    }
+  },
+  {
+    "id": "76fccbfb-2047-4225-89f0-0ab8c3dfe672",
+    "created_at": "2026-02-23T11:22:49.364633",
+    "keypoints": [
+      {
+        "name": "nose",
+        "x": 0.5,
+        "y": 0.1,
+        "confidence": 0.9
+      }
+    ],
+    "angles": {
+      "neck_angle": 78.7,
+      "shoulder_level_angle": 0.0,
+      "spine_curvature": 0,
+      "pelvic_tilt": 0.0,
+      "knee_angle_left": 0,
+      "knee_angle_right": 0
+    },
+    "score": 4,
+    "suggestion": "## 📊 体态评估报告\n\n### 🎯 综合评分：4/10\n\n### ⚠️ 需要关注的问题\n- 头部存在前倾现象，建议注意日常姿势\n- 脊柱存在一定曲度，建议进行核心力量训练\n\n### 💡 改善建议\n1. 每天进行5-10分钟的伸展运动\n2. 注意日常姿势，避免长时间保持同一姿势\n3. 建议进行专业的体态评估\n\n### 📅 建议复查周期\n建议每周评估一次，持续关注体态变化。",
+    "issues": [
+      {
+        "type": "head_forward",
+        "severity": "high",
+        "description": "头部前倾严重 (78.7°)，建议及时矫正"
+      },
+      {
+        "type": "spine_curvature",
+        "severity": "high",
+        "description": "脊柱曲度异常 (0°)"
+      }
+    ],
+    "meta": {
+      "analysis_time_ms": 0,
+      "model_version": "1.0.0"
+    }
+  },
+  {
+    "id": "1fddc8e6-36fc-4f46-b763-333a86a4d2fc",
+    "created_at": "2026-02-23T11:22:49.380027",
+    "keypoints": [
+      {
+        "name": "nose",
+        "x": 0.5,
+        "y": 0.1,
+        "confidence": 0.9
+      }
+    ],
+    "angles": {
+      "neck_angle": 78.7,
+      "shoulder_level_angle": 0.0,
+      "spine_curvature": 0,
+      "pelvic_tilt": 0.0,
+      "knee_angle_left": 0,
+      "knee_angle_right": 0
+    },
+    "score": 4,
+    "suggestion": "## 📊 体态评估报告\n\n### 🎯 综合评分：4/10\n\n### ⚠️ 需要关注的问题\n- 头部存在前倾现象，建议注意日常姿势\n- 脊柱存在一定曲度，建议进行核心力量训练\n\n### 💡 改善建议\n1. 每天进行5-10分钟的伸展运动\n2. 注意日常姿势，避免长时间保持同一姿势\n3. 建议进行专业的体态评估\n\n### 📅 建议复查周期\n建议每周评估一次，持续关注体态变化。",
+    "issues": [
+      {
+        "type": "head_forward",
+        "severity": "high",
+        "description": "头部前倾严重 (78.7°)，建议及时矫正"
+      },
+      {
+        "type": "spine_curvature",
+        "severity": "high",
+        "description": "脊柱曲度异常 (0°)"
+      }
+    ],
+    "meta": {
+      "analysis_time_ms": 0,
+      "model_version": "1.0.0"
+    }
+  }
+]

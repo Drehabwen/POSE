@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#ffffff">
+    <title>POSE</title>
+    <style>
+        :root {
+            --primary: #007aff;
+            --primary-light: #5ac8fa;
+            --success: #34c759;
+            --danger: #ff3b30;
+            --warning: #ff9500;
+            --bg: #f2f2f7;
+            --bg-secondary: #ffffff;
+            --text: #000000;
+            --text-secondary: #3c3c43;
+            --text-tertiary: #8e8e93;
+            --separator: #c6c6c8;
+            --card-radius: 20px;
+            --btn-radius: 14px;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+            --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        html, body {
+            height: 100%;
+            overflow: hidden;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        .app-container {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            height: 100dvh;
+            max-width: 100%;
+            margin: 0 auto;
+            background: var(--bg);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .home-screen {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            padding: 48px 24px;
+            background: var(--bg);
+            text-align: center;
+            overflow-y: auto;
+        }
+        
+        .home-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 380px;
+            width: 100%;
+        }
+        
+        .logo-wrapper {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            border-radius: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .logo {
+            width: 60px;
+            height: 60px;
+            border: 3px solid #fff;
+            border-radius: 50%;
+        }
+        
+        .app-name {
+            font-size: 34px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 4px;
+        }
+        
+        .app-subtitle {
+            font-size: 17px;
+            color: var(--text-tertiary);
+            margin-bottom: 40px;
+        }
+        
+        .feature-list {
+            width: 100%;
+            margin-bottom: 40px;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: center;
+            background: var(--bg-secondary);
+            border-radius: var(--card-radius);
+            padding: 18px 20px;
+            margin-bottom: 12px;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .feature-dot {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            margin-right: 16px;
+            flex-shrink: 0;
+        }
+        
+        .feature-info {
+            flex: 1;
+        }
+        
+        .feature-title {
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+        
+        .feature-desc {
+            font-size: 14px;
+            color: var(--text-tertiary);
+        }
+        
+        .start-btn {
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: var(--card-radius);
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            background: var(--primary);
+            color: #fff;
+            box-shadow: var(--shadow-md);
+            transition: all 0.2s ease;
+        }
+        
+        .start-btn:hover {
+            background: #0066d6;
+        }
+        
+        .start-btn:active {
+            transform: scale(0.98);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .camera-screen {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            background: #000;
+        }
+        
+        .camera-header {
+            padding: 16px 20px;
+            background: rgba(0, 0, 0, 0.8);
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 10;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .camera-title {
+            font-size: 17px;
+            font-weight: 600;
+            color: #fff;
+        }
+        
+        .close-btn {
+            width: 32px;
+            height: 32px;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            border-radius: 50%;
+            color: #fff;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .video-wrapper {
+            position: relative;
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        
+        .video-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+        
+        video, canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .detection-status {
+            position: absolute;
+            top: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 10px 18px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #fff;
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--success);
+            border-radius: 50%;
+        }
+        
+        .status-dot.inactive {
+            background: var(--warning);
+        }
+        
+        .guide-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: min(260px, 70vw);
+            height: min(420px, 55vh);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 24px;
+            pointer-events: none;
+            z-index: 4;
+        }
+        
+        .camera-controls {
+            padding: 20px 24px;
+            padding-bottom: max(20px, env(safe-area-inset-bottom));
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(20px);
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 10;
+        }
+        
+        .control-row {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        
+        .control-btn {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: var(--btn-radius);
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.15);
+            color: #fff;
+            transition: all 0.2s ease;
+        }
+        
+        .control-btn:active {
+            background: rgba(255, 255, 255, 0.25);
+        }
+        
+        .control-btn.active {
+            background: var(--primary);
+        }
+        
+        .capture-btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: var(--card-radius);
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            background: #fff;
+            color: var(--primary);
+            transition: all 0.2s ease;
+        }
+        
+        .capture-btn:active {
+            transform: scale(0.96);
+            background: #f2f2f7;
+        }
+        
+        .capture-btn:disabled {
+            color: var(--text-tertiary);
+            background: #e5e5ea;
+            cursor: not-allowed;
+        }
+        
+        .result-screen {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            overflow-y: auto;
+            padding: 20px;
+            padding-top: 60px;
+            padding-bottom: max(20px, env(safe-area-inset-bottom));
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+        
+        .result-title {
+            font-size: 28px;
+            font-weight: 700;
+        }
+        
+        .close-btn-dark {
+            width: 32px;
+            height: 32px;
+            background: var(--bg);
+            border: none;
+            border-radius: 50%;
+            color: var(--primary);
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .score-card {
+            background: var(--bg-secondary);
+            border-radius: var(--card-radius);
+            padding: 32px 24px;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .score-circle {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: conic-gradient(var(--primary) 0deg, var(--primary) var(--score-deg, 270deg), #e5e5ea var(--score-deg, 270deg), #e5e5ea 360deg);
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .score-circle::before {
+            content: '';
+            position: absolute;
+            width: 130px;
+            height: 130px;
+            background: var(--bg-secondary);
+            border-radius: 50%;
+        }
+        
+        .score-value {
+            position: relative;
+            font-size: 52px;
+            font-weight: 700;
+            color: var(--text);
+        }
+        
+        .score-label {
+            font-size: 15px;
+            color: var(--text-tertiary);
+        }
+        
+        .section-header {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            margin-top: 8px;
+        }
+        
+        .issues-section {
+            margin-bottom: 24px;
+        }
+        
+        .issue-card {
+            background: var(--bg-secondary);
+            border-radius: var(--card-radius);
+            padding: 18px 20px;
+            margin-bottom: 10px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .issue-icon {
+            width: 36px;
+            height: 36px;
+            background: rgba(255, 59, 48, 0.15);
+            border-radius: 10px;
+            margin-right: 14px;
+            flex-shrink: 0;
+        }
+        
+        .issue-content {
+            flex: 1;
+        }
+        
+        .issue-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--danger);
+            margin-bottom: 4px;
+        }
+        
+        .issue-detail {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+        
+        .good-card {
+            background: var(--bg-secondary);
+            border-radius: var(--card-radius);
+            padding: 24px 20px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .good-text {
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--success);
+        }
+        
+        .suggestion-section {
+            margin-bottom: 24px;
+        }
+        
+        .suggestion-card {
+            background: var(--bg-secondary);
+            border-radius: var(--card-radius);
+            padding: 20px;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .suggestion-header {
+            margin-bottom: 12px;
+        }
+        
+        .suggestion-title {
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .suggestion-text {
+            font-size: 15px;
+            line-height: 1.5;
+            color: var(--text-secondary);
+        }
+        
+        .result-buttons {
+            display: flex;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+        
+        .result-btn {
+            flex: 1;
+            padding: 16px;
+            border: none;
+            border-radius: var(--card-radius);
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        .result-btn-primary {
+            background: var(--primary);
+            color: #fff;
+        }
+        
+        .result-btn-secondary {
+            background: var(--bg-secondary);
+            color: var(--primary);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .result-btn:active {
+            transform: scale(0.98);
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        @media (min-width: 768px) {
+            .app-container {
+                max-width: 420px;
+                border-left: 1px solid var(--separator);
+                border-right: 1px solid var(--separator);
+            }
+            
+            .home-screen {
+                justify-content: center;
+            }
+        }
+        
+        @supports (padding-bottom: env(safe-area-inset-bottom)) {
+            .camera-controls {
+                padding-bottom: calc(20px + env(safe-area-inset-bottom));
+            }
+            
+            .result-screen {
+                padding-bottom: calc(20px + env(safe-area-inset-bottom));
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div id="homeScreen" class="home-screen">
+            <div class="home-content">
+                <div class="logo-wrapper">
+                    <div class="logo"></div>
+                </div>
+                <div class="app-name">POSE</div>
+                <div class="app-subtitle">AI 体态评估助手</div>
+                
+                <div class="feature-list">
+                    <div class="feature-item">
+                        <div class="feature-dot" style="background: #007aff;"></div>
+                        <div class="feature-info">
+                            <div class="feature-title">实时捕捉</div>
+                            <div class="feature-desc">AI 实时检测体态</div>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-dot" style="background: #34c759;"></div>
+                        <div class="feature-info">
+                            <div class="feature-title">智能分析</div>
+                            <div class="feature-desc">多维度体态评估</div>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-dot" style="background: #ff9500;"></div>
+                        <div class="feature-info">
+                            <div class="feature-title">AI 建议</div>
+                            <div class="feature-desc">个性化改善方案</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="start-btn" onclick="startCamera()">开始检测</button>
+            </div>
+        </div>
+
+        <div id="cameraScreen" class="camera-screen hidden">
+            <div class="camera-header">
+                <div class="camera-title">体态检测</div>
+                <button class="close-btn" onclick="goHome()">✕</button>
+            </div>
+            <div class="video-wrapper">
+                <div class="video-container">
+                    <video id="video" autoplay playsinline></video>
+                    <canvas id="canvas"></canvas>
+                </div>
+                <div class="detection-status" id="detectionStatus">
+                    <span class="status-dot inactive" id="statusDot"></span>
+                    <span id="statusText">等待检测</span>
+                </div>
+                <div class="guide-overlay"></div>
+            </div>
+            <div class="camera-controls">
+                <div class="control-row">
+                    <button class="control-btn active" id="skeletonBtn" onclick="toggleSkeleton()">骨架</button>
+                    <button class="control-btn" id="cameraBtn" onclick="switchCamera()">切换镜头</button>
+                </div>
+                <button id="captureBtn" class="capture-btn" onclick="captureAndAnalyze()">开始分析</button>
+            </div>
+        </div>
+
+        <div id="resultScreen" class="result-screen hidden">
+            <div class="result-header">
+                <div class="result-title">检测结果</div>
+                <button class="close-btn-dark" onclick="goHome()">✕</button>
+            </div>
+            
+            <div class="score-card">
+                <div class="score-circle" id="scoreCircle">
+                    <div class="score-value" id="scoreValue">85</div>
+                </div>
+                <div class="score-label">体态得分</div>
+            </div>
+            
+            <div class="issues-section">
+                <div class="section-header">发现问题</div>
+                <div id="issuesList"></div>
+            </div>
+
+            <div class="suggestion-section">
+                <div class="suggestion-card">
+                    <div class="suggestion-header">
+                        <div class="suggestion-title">改善建议</div>
+                    </div>
+                    <div class="suggestion-text" id="suggestionText">暂无建议</div>
+                </div>
+            </div>
+
+            <div class="result-buttons">
+                <button class="result-btn result-btn-primary" onclick="startCamera()">再次检测</button>
+                <button class="result-btn result-btn-secondary" onclick="goHome()">返回</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        // 使用 ES Module 方式加载 MediaPipe
+        import { Pose } from 'https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js';
+        import { Camera } from 'https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js';
+        
+        // MediaPipe POSE_CONNECTIONS 常量
+        const POSE_CONNECTIONS = [
+            [0, 1], [1, 2], [2, 3], [3, 7], [0, 4], [4, 5], [5, 6], [6, 8],
+            [9, 10], [11, 12], [11, 13], [13, 15], [15, 17], [15, 19], [15, 21],
+            [17, 19], [12, 14], [14, 16], [16, 18], [16, 20], [16, 22],
+            [18, 20], [11, 23], [12, 24], [23, 24],
+            [23, 25], [25, 27], [27, 29], [29, 31], [31, 27],
+            [24, 26], [26, 28], [28, 30], [30, 32], [32, 28]
+        ];
+        
+        const API_URL = 'http://localhost:8001';
+        let pose, camera, canvasCtx, videoElement, canvasElement;
+        let showSkeleton = true;
+        let currentKeypoints = [];
+        let facingMode = 'user';
+
+        // 手动绘制骨架
+        function drawPoseManual(landmarks) {
+            const w = canvasElement.width;
+            const h = canvasElement.height;
+            
+            canvasCtx.fillStyle = '#007aff';
+            canvasCtx.strokeStyle = '#007aff';
+            canvasCtx.lineWidth = 4;
+            
+            POSE_CONNECTIONS.forEach(([i, j]) => {
+                const p1 = landmarks[i];
+                const p2 = landmarks[j];
+                if (p1 && p2 && (p1.visibility || 0.9) > 0.5 && (p2.visibility || 0.9) > 0.5) {
+                    canvasCtx.beginPath();
+                    canvasCtx.moveTo(p1.x * w, p1.y * h);
+                    canvasCtx.lineTo(p2.x * w, p2.y * h);
+                    canvasCtx.stroke();
+                }
+            });
+            
+            landmarks.forEach((lm) => {
+                if ((lm.visibility || 0.9) > 0.5) {
+                    canvasCtx.beginPath();
+                    canvasCtx.arc(lm.x * w, lm.y * h, 6, 0, Math.PI * 2);
+                    canvasCtx.fill();
+                }
+            });
+        }
+
+        window.initMediaPipe = async function() {
+            videoElement = document.getElementById('video');
+            canvasElement = document.getElementById('canvas');
+            canvasCtx = canvasElement.getContext('2d');
+
+            pose = new Pose({
+                locateFile: (file) => {
+                    return `https://cdn.jsdelivr.net/npm/@mediapipe/pose/${file}`;
+                }
+            });
+
+            pose.setOptions({
+                modelComplexity: 1,
+                smoothLandmarks: true,
+                enableSegmentation: false,
+                smoothSegmentation: false,
+                minDetectionConfidence: 0.5,
+                minTrackingConfidence: 0.5
+            });
+
+            pose.onResults(onResults);
+
+            await startCameraStream();
+        };
+
+        async function startCameraStream() {
+            if (camera) {
+                try { camera.stop(); } catch(e) {}
+            }
+
+            camera = new Camera(videoElement, {
+                onFrame: async () => {
+                    await pose.send({ image: videoElement });
+                },
+                width: 1280,
+                height: 720
+            });
+
+            try {
+                await camera.start();
+                updateStatus('姿态检测中', true);
+                document.getElementById('captureBtn').disabled = false;
+            } catch (err) {
+                console.error('Camera error:', err);
+                alert('无法访问摄像头');
+            }
+        }
+
+        function updateStatus(text, active) {
+            document.getElementById('statusText').textContent = text;
+            const dot = document.getElementById('statusDot');
+            if (active) {
+                dot.classList.remove('inactive');
+            } else {
+                dot.classList.add('inactive');
+            }
+        }
+
+        function onResults(results) {
+            canvasElement.width = videoElement.videoWidth;
+            canvasElement.height = videoElement.videoHeight;
+
+            canvasCtx.save();
+            canvasCtx.clearRect(0, 0, canvasElement.width, canvasElement.height);
+            canvasCtx.drawImage(results.image, 0, 0, canvasElement.width, canvasElement.height);
+
+            if (results.poseLandmarks) {
+                if (showSkeleton) {
+                    drawPoseManual(results.poseLandmarks);
+                }
+                
+                currentKeypoints = results.poseLandmarks.map((lm, index) => ({
+                    name: getLandmarkName(index),
+                    x: lm.x,
+                    y: lm.y,
+                    z: lm.z,
+                    confidence: lm.visibility || 0.9
+                }));
+
+                updateStatus('已检测到姿态', true);
+                document.getElementById('captureBtn').disabled = false;
+            } else {
+                updateStatus('请站在画面中', false);
+            }
+
+            canvasCtx.restore();
+        }
+
+        function getLandmarkName(index) {
+            const names = [
+                'nose', 'left_eye_inner', 'left_eye', 'left_eye_outer',
+                'right_eye_inner', 'right_eye', 'right_eye_outer',
+                'left_ear', 'right_ear', 'mouth_left', 'mouth_right',
+                'left_shoulder', 'right_shoulder', 'left_elbow', 'right_elbow',
+                'left_wrist', 'right_wrist', 'left_pinky', 'right_pinky',
+                'left_index', 'right_index', 'left_thumb', 'right_thumb',
+                'left_hip', 'right_hip', 'left_knee', 'right_knee',
+                'left_ankle', 'right_ankle', 'left_heel', 'right_heel',
+                'left_foot_index', 'right_foot_index'
+            ];
+            return names[index] || `landmark_${index}`;
+        }
+
+        window.startCamera = async function() {
+            document.getElementById('homeScreen').classList.add('hidden');
+            document.getElementById('cameraScreen').classList.remove('hidden');
+            document.getElementById('resultScreen').classList.add('hidden');
+
+            if (!pose) {
+                await window.initMediaPipe();
+            } else {
+                await startCameraStream();
+            }
+        };
+
+        window.toggleSkeleton = function() {
+            showSkeleton = !showSkeleton;
+            const btn = document.getElementById('skeletonBtn');
+            if (showSkeleton) {
+                btn.classList.add('active');
+            } else {
+                btn.classList.remove('active');
+            }
+        };
+
+        window.switchCamera = function() {
+            facingMode = facingMode === 'user' ? 'environment' : 'user';
+            startCameraStream();
+        };
+
+        window.captureAndAnalyze = async function() {
+            if (currentKeypoints.length === 0) {
+                alert('未检测到人体姿态');
+                return;
+            }
+
+            console.log('Sending keypoints:', currentKeypoints);
+
+            document.getElementById('captureBtn').disabled = true;
+            document.getElementById('captureBtn').textContent = '分析中...';
+            updateStatus('正在分析...', false);
+
+            try {
+                const response = await fetch(`${API_URL}/api/v1/analyze`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        keypoints: currentKeypoints,
+                        image_width: canvasElement.width,
+                        image_height: canvasElement.height
+                    })
+                });
+
+                console.log('Response status:', response.status);
+                const result = await response.json();
+                console.log('Result:', result);
+                showResult(result);
+            } catch (err) {
+                console.error('Analysis error:', err);
+                alert('分析失败: ' + err.message);
+                document.getElementById('captureBtn').disabled = false;
+                document.getElementById('captureBtn').textContent = '开始分析';
+            }
+        };
+
+        function showResult(result) {
+            camera.stop();
+            document.getElementById('cameraScreen').classList.add('hidden');
+            document.getElementById('resultScreen').classList.remove('hidden');
+
+            // 后端返回 score 是 1-10，转换为百分比
+            const scorePercent = Math.round(result.score * 10);
+            document.getElementById('scoreValue').textContent = scorePercent;
+            
+            const scoreDeg = (scorePercent / 100) * 360;
+            document.getElementById('scoreCircle').style.setProperty('--score-deg', `${scoreDeg}deg`);
+
+            const issuesList = document.getElementById('issuesList');
+            issuesList.innerHTML = '';
+            if (result.issues && result.issues.length > 0) {
+                result.issues.forEach(issue => {
+                    const div = document.createElement('div');
+                    div.className = 'issue-card';
+                    div.innerHTML = `
+                        <div class="issue-icon"></div>
+                        <div class="issue-content">
+                            <div class="issue-name">${issue.type}</div>
+                            <div class="issue-detail">严重程度: ${issue.severity}</div>
+                        </div>
+                    `;
+                    issuesList.appendChild(div);
+                });
+            } else {
+                issuesList.innerHTML = `
+                    <div class="good-card">
+                        <div class="good-text">体态良好，继续保持</div>
+                    </div>
+                `;
+            }
+
+            document.getElementById('suggestionText').textContent = result.suggestion || '暂无建议';
+        }
+
+        window.goHome = function() {
+            if (camera) {
+                try { camera.stop(); } catch(e) {}
+            }
+            document.getElementById('homeScreen').classList.remove('hidden');
+            document.getElementById('cameraScreen').classList.add('hidden');
+            document.getElementById('resultScreen').classList.add('hidden');
+            currentKeypoints = [];
+            document.getElementById('captureBtn').textContent = '开始分析';
+        };
+    </script>
+</body>
+</html>

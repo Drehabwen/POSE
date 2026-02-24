@@ -1,0 +1,28 @@
+{
+  "expo": {
+    "name": "POSE",
+    "slug": "pose-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.pose.app"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#ffffff"
+      },
+      "package": "com.pose.app"
+    },
+    "plugins": [
+      "expo-camera",
+      "expo-media-library"
+    ]
+  }
+}

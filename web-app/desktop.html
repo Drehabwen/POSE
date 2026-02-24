@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POSE - 智能体态分析系统</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-light: #818cf8;
+            --primary-dark: #4f46e5;
+            --secondary: #8b5cf6;
+            --accent: #06b6d4;
+            --success: #10b981;
+            --success-light: #34d399;
+            --warning: #f59e0b;
+            --warning-light: #fbbf24;
+            --danger: #ef4444;
+            --danger-light: #f87171;
+            --bg-dark: #030712;
+            --bg-card: rgba(17, 24, 39, 0.8);
+            --bg-card-solid: #111827;
+            --bg-glass: rgba(255, 255, 255, 0.05);
+            --bg-glass-hover: rgba(255, 255, 255, 0.1);
+            --text: #f9fafb;
+            --text-secondary: #9ca3af;
+            --text-muted: #6b7280;
+            --border: rgba(255, 255, 255, 0.1);
+            --border-light: rgba(255, 255, 255, 0.05);
+            --shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            --shadow-glow: 0 0 40px rgba(99, 102, 241, 0.3);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text);
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(ellipse 80% 50% at 20% -20%, rgba(99, 102, 241, 0.15), transparent),
+                radial-gradient(ellipse 60% 40% at 80% 100%, rgba(139, 92, 246, 0.1), transparent),
+                radial-gradient(ellipse 50% 30% at 50% 50%, rgba(6, 182, 212, 0.05), transparent);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .app { 
+            display: flex; 
+            flex-direction: column; 
+            height: 100vh; 
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+            background: var(--bg-glass);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            position: relative;
+            z-index: 10;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--primary), var(--secondary), transparent);
+            opacity: 0.5;
+        }
+
+        .logo { display: flex; align-items: center; gap: 14px; }
+
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 20px;
+            box-shadow: var(--shadow-glow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo-icon::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        .logo-text { 
+            font-size: 22px; 
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--text), var(--text-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo-subtitle {
+            font-size: 11px;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+
+        .header-actions { display: flex; gap: 12px; }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .btn:hover::before { opacity: 1; }
+
+        .btn-primary { 
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+        }
+        .btn-primary:hover { 
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.5);
+        }
+
+        .btn-secondary { 
+            background: var(--bg-glass);
+            color: var(--text);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(10px);
+        }
+        .btn-secondary:hover { 
+            background: var(--bg-glass-hover);
+            border-color: var(--primary);
+        }
+
+        .main { display: flex; flex: 1; overflow: hidden; }
+
+        .video-section {
+            flex: 1;
+            position: relative;
+            background: linear-gradient(180deg, #000 0%, var(--bg-dark) 100%);
+        }
+
+        .video-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        #video, #canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        #canvas { z-index: 1; }
+
+        .video-overlay {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            display: flex;
+            gap: 12px;
+            z-index: 10;
+        }
+
+        .status-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 16px;
+            background: var(--bg-glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--success);
+            box-shadow: 0 0 10px var(--success);
+            animation: pulse 2s infinite;
+        }
+
+        .status-dot.warning { 
+            background: var(--warning);
+            box-shadow: 0 0 10px var(--warning);
+        }
+
+        .status-dot.danger { 
+            background: var(--danger);
+            box-shadow: 0 0 10px var(--danger);
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(0.9); }
+        }
+
+        .dashboard {
+            width: 440px;
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border-left: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .dashboard::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .dashboard::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .dashboard::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 3px;
+        }
+
+        .dashboard::-webkit-scrollbar-thumb:hover {
+            background: var(--primary);
+        }
+
+        .model-section {
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+            position: relative;
+        }
+
+        .model-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 20px;
+            right: 20px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            opacity: 0.3;
+        }
+
+        .model-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .model-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .model-badge {
+            padding: 4px 10px;
+            background: var(--bg-glass);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 11px;
+            color: var(--accent);
+        }
+
+        #modelCanvas {
+            width: 100%;
+            height: 280px;
+            border-radius: var(--radius-lg);
+            background: linear-gradient(180deg, rgba(99, 102, 241, 0.05), transparent);
+            border: 1px solid var(--border-light);
+        }
+
+        .model-controls {
+            display: flex;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .model-btn {
+            flex: 1;
+            padding: 10px;
+            background: var(--bg-glass);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            color: var(--text-secondary);
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .model-btn:hover { 
+            background: var(--bg-glass-hover);
+            border-color: var(--primary);
+            color: var(--text);
+        }
+        
+        .model-btn.active { 
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-color: transparent;
+            color: white;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        .dashboard-section {
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .section-badge {
+            padding: 4px 8px;
+            background: var(--bg-glass);
+            border-radius: var(--radius-sm);
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .angle-grid { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 12px; 
+        }
+
+        .angle-card {
+            background: var(--bg-glass);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .angle-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .angle-card:hover::before {
+            opacity: 1;
+        }
+
+        .angle-card:hover {
+            background: var(--bg-glass-hover);
+            border-color: var(--border);
+            transform: translateY(-2px);
+        }
+
+        .angle-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--bg-glass);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .angle-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .angle-name { 
+            font-size: 12px; 
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+        
+        .angle-value { 
+            font-size: 20px; 
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+        
+        .angle-value.normal { color: var(--success-light); }
+        .angle-value.warning { color: var(--warning-light); }
+        .angle-value.danger { color: var(--danger-light); }
+
+        .angle-bar {
+            height: 6px;
+            background: var(--bg-glass);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .angle-bar-fill { 
+            height: 100%; 
+            border-radius: 3px;
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1), background 0.3s;
+            position: relative;
+        }
+
+        .angle-bar-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            animation: barShimmer 2s infinite;
+        }
+
+        @keyframes barShimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .angle-bar-fill.normal { background: linear-gradient(90deg, var(--success), var(--success-light)); }
+        .angle-bar-fill.warning { background: linear-gradient(90deg, var(--warning), var(--warning-light)); }
+        .angle-bar-fill.danger { background: linear-gradient(90deg, var(--danger), var(--danger-light)); }
+
+        .score-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 32px 20px;
+            background: linear-gradient(180deg, transparent, rgba(99, 102, 241, 0.05));
+        }
+
+        .score-circle {
+            position: relative;
+            width: 140px;
+            height: 140px;
+            margin-bottom: 16px;
+        }
+
+        .score-ring {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+            filter: drop-shadow(0 0 10px rgba(99, 102, 241, 0.3));
+        }
+
+        .score-ring-bg { 
+            fill: none; 
+            stroke: var(--border); 
+            stroke-width: 8; 
+        }
+
+        .score-ring-fill {
+            fill: none;
+            stroke: url(#scoreGradient);
+            stroke-width: 8;
+            stroke-linecap: round;
+            stroke-dasharray: 380;
+            stroke-dashoffset: 380;
+            transition: stroke-dashoffset 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .score-inner {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+
+        .score-value {
+            font-size: 42px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--text), var(--text-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .score-label { 
+            font-size: 14px; 
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .score-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: var(--bg-glass);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .issues-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-height: 180px;
+            overflow-y: auto;
+        }
+
+        .issue-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 14px;
+            background: var(--bg-glass);
+            border-radius: var(--radius-md);
+            border-left: 3px solid var(--warning);
+            transition: all 0.3s;
+        }
+
+        .issue-item:hover {
+            background: var(--bg-glass-hover);
+            transform: translateX(4px);
+        }
+
+        .issue-item.high { border-left-color: var(--danger); }
+        .issue-item.medium { border-left-color: var(--warning); }
+        .issue-item.low { border-left-color: var(--accent); }
+
+        .issue-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            flex-shrink: 0;
+        }
+
+        .issue-icon.high { 
+            background: rgba(239, 68, 68, 0.15); 
+            color: var(--danger-light); 
+        }
+        .issue-icon.medium { 
+            background: rgba(245, 158, 11, 0.15); 
+            color: var(--warning-light); 
+        }
+        .issue-icon.low { 
+            background: rgba(6, 182, 212, 0.15); 
+            color: var(--accent); 
+        }
+
+        .issue-content { flex: 1; }
+        .issue-title { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+        .issue-desc { font-size: 12px; color: var(--text-secondary); line-height: 1.4; }
+
+        .no-issues { 
+            text-align: center; 
+            padding: 24px; 
+            color: var(--success-light); 
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .no-issues-icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+            opacity: 0.8;
+        }
+
+        .suggestion-box {
+            background: linear-gradient(135deg, var(--bg-glass), rgba(99, 102, 241, 0.05));
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .suggestion-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--primary), var(--secondary));
+        }
+
+        .suggestion-icon {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .suggestion-text { 
+            font-size: 13px; 
+            line-height: 1.6; 
+            color: var(--text-secondary);
+        }
+
+        .controls {
+            position: absolute;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            z-index: 10;
+        }
+
+        .control-btn {
+            padding: 12px 24px;
+            background: var(--bg-glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .control-btn:hover { 
+            background: var(--bg-glass-hover);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+        
+        .control-btn.active { 
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-color: transparent;
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4);
+        }
+
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--bg-dark);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+        }
+
+        .loading-screen::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(ellipse at center, rgba(99, 102, 241, 0.1), transparent 70%);
+            pointer-events: none;
+        }
+
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 3px solid var(--border);
+            border-top-color: var(--primary);
+            border-right-color: var(--secondary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        .loading-spinner::before {
+            content: '';
+            position: absolute;
+            top: -6px;
+            left: -6px;
+            right: -6px;
+            bottom: -6px;
+            border: 2px solid transparent;
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 1.5s linear infinite reverse;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .loading-text { 
+            color: var(--text-secondary);
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .loading-dots::after {
+            content: '';
+            animation: dots 1.5s infinite;
+        }
+
+        @keyframes dots {
+            0%, 20% { content: '.'; }
+            40% { content: '..'; }
+            60%, 100% { content: '...'; }
+        }
+
+        .hidden { display: none !important; }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .glow-effect {
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 0 20px rgba(99, 102, 241, 0.2); }
+            to { box-shadow: 0 0 30px rgba(99, 102, 241, 0.4); }
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <div id="loadingScreen" class="loading-screen">
+            <div class="loading-spinner"></div>
+            <div class="loading-text" id="loadingText">正在初始化<span class="loading-dots"></span></div>
+        </div>
+
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon glow-effect">P</div>
+                <div>
+                    <div class="logo-text">POSE</div>
+                    <div class="logo-subtitle">智能体态分析系统</div>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-secondary" onclick="app.toggleSkeleton()">
+                    <span>🦴</span> 切换骨骼
+                </button>
+                <button class="btn btn-primary" onclick="app.captureAndAnalyze()">
+                    <span>📊</span> 分析报告
+                </button>
+            </div>
+        </header>
+
+        <main class="main">
+            <div class="video-section">
+                <div class="video-container">
+                    <video id="video" autoplay playsinline></video>
+                    <canvas id="canvas"></canvas>
+                </div>
+                <div class="video-overlay">
+                    <div class="status-badge">
+                        <span class="status-dot warning" id="statusDot"></span>
+                        <span id="statusText">等待检测</span>
+                    </div>
+                    <div class="status-badge">
+                        <span id="fpsText">0 FPS</span>
+                    </div>
+                </div>
+                <div class="controls">
+                    <button class="control-btn active" id="skeletonBtn" onclick="app.toggleSkeleton()">显示骨骼</button>
+                    <button class="control-btn" onclick="app.switchCamera()">切换摄像头</button>
+                </div>
+            </div>
+
+            <aside class="dashboard">
+                <div class="model-section">
+                    <div class="model-header">
+                        <span class="model-title">3D 人体模型</span>
+                        <span class="model-badge">实时同步</span>
+                    </div>
+                    <canvas id="modelCanvas"></canvas>
+                    <div class="model-controls">
+                        <button class="model-btn active" onclick="app.setModelView('front')">正面</button>
+                        <button class="model-btn" onclick="app.setModelView('side')">侧面</button>
+                        <button class="model-btn" onclick="app.setModelView('back')">背面</button>
+                        <button class="model-btn" onclick="app.resetModelView()">重置</button>
+                    </div>
+                </div>
+
+                <div class="dashboard-section">
+                    <div class="section-header">
+                        <span class="section-title">实时角度</span>
+                        <span class="section-badge">4项指标</span>
+                    </div>
+                    <div class="angle-grid">
+                        <div class="angle-card">
+                            <div class="angle-icon">🗣️</div>
+                            <div class="angle-header">
+                                <span class="angle-name">颈部角度</span>
+                                <span class="angle-value normal" id="neckAngle">--</span>
+                            </div>
+                            <div class="angle-bar">
+                                <div class="angle-bar-fill normal" id="neckBar" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="angle-card">
+                            <div class="angle-icon">💪</div>
+                            <div class="angle-header">
+                                <span class="angle-name">肩部水平</span>
+                                <span class="angle-value normal" id="shoulderAngle">--</span>
+                            </div>
+                            <div class="angle-bar">
+                                <div class="angle-bar-fill normal" id="shoulderBar" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="angle-card">
+                            <div class="angle-icon">🧘</div>
+                            <div class="angle-header">
+                                <span class="angle-name">脊柱曲度</span>
+                                <span class="angle-value normal" id="spineAngle">--</span>
+                            </div>
+                            <div class="angle-bar">
+                                <div class="angle-bar-fill normal" id="spineBar" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="angle-card">
+                            <div class="angle-icon">🦴</div>
+                            <div class="angle-header">
+                                <span class="angle-name">骨盆倾斜</span>
+                                <span class="angle-value normal" id="pelvicAngle">--</span>
+                            </div>
+                            <div class="angle-bar">
+                                <div class="angle-bar-fill normal" id="pelvicBar" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-section score-section">
+                    <div class="score-circle">
+                        <svg class="score-ring" viewBox="0 0 140 140">
+                            <defs>
+                                <linearGradient id="scoreGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#6366f1"/>
+                                    <stop offset="50%" style="stop-color:#8b5cf6"/>
+                                    <stop offset="100%" style="stop-color:#06b6d4"/>
+                                </linearGradient>
+                            </defs>
+                            <circle class="score-ring-bg" cx="70" cy="70" r="60"/>
+                            <circle class="score-ring-fill" id="scoreRing" cx="70" cy="70" r="60"/>
+                        </svg>
+                        <div class="score-inner">
+                            <div class="score-value" id="scoreValue">--</div>
+                        </div>
+                    </div>
+                    <div class="score-status">
+                        <span id="scoreLabel">等待检测</span>
+                    </div>
+                </div>
+
+                <div class="dashboard-section">
+                    <div class="section-header">
+                        <span class="section-title">问题提示</span>
+                        <span class="section-badge" id="issueCount">0项</span>
+                    </div>
+                    <div id="issuesList">
+                        <div class="no-issues">
+                            <div class="no-issues-icon">✨</div>
+                            <div>等待检测...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-section">
+                    <div class="section-header">
+                        <span class="section-title">实时建议</span>
+                    </div>
+                    <div class="suggestion-box">
+                        <div class="suggestion-icon">💡</div>
+                        <div class="suggestion-text" id="suggestionText">请站在摄像头前，保持全身可见，系统将自动分析您的体态。</div>
+                    </div>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+    <script src="js/pose-utils.js"></script>
+    <script src="js/human-model-3d.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/pose-api.js"></script>
+    <script>
+        var PoseApp = (function() {
+            function PoseApp() {
+                this.humanModel = null;
+                this.pose = null;
+                this.camera = null;
+                this.dashboard = null;
+                this.api = null;
+                this.videoElement = null;
+                this.canvasElement = null;
+                this.canvasCtx = null;
+                this.showSkeleton = true;
+                this.currentKeypoints = [];
+                this.facingMode = 'user';
+            }
+
+            PoseApp.prototype.setLoadingText = function(text) {
+                var el = document.getElementById('loadingText');
+                if (el) {
+                    el.innerHTML = text + '<span class="loading-dots"></span>';
+                }
+            };
+
+            PoseApp.prototype.hideLoading = function() {
+                var loadingScreen = document.getElementById('loadingScreen');
+                if (loadingScreen) {
+                    loadingScreen.style.opacity = '0';
+                    loadingScreen.style.transition = 'opacity 0.5s';
+                    setTimeout(function() {
+                        loadingScreen.classList.add('hidden');
+                    }, 500);
+                }
+            };
+
+            PoseApp.prototype.showCameraError = function(error) {
+                var loadingScreen = document.getElementById('loadingScreen');
+                if (loadingScreen) {
+                    loadingScreen.innerHTML = 
+                        '<div style="color: #ef4444; text-align: center;">' +
+                        '<div style="font-size: 64px; margin-bottom: 20px;">📷</div>' +
+                        '<div style="font-size: 18px; font-weight: 600;">无法访问摄像头</div>' +
+                        '<div style="font-size: 14px; color: #9ca3af; margin-top: 12px; max-width: 300px;">' +
+                        '请确保已授权摄像头权限，并刷新页面重试<br><br>' +
+                        '<span style="color: #6b7280;">错误: ' + error.message + '</span></div></div>';
+                }
+            };
+
+            PoseApp.prototype.init = function() {
+                var self = this;
+                
+                this.videoElement = document.getElementById('video');
+                this.canvasElement = document.getElementById('canvas');
+                this.canvasCtx = this.canvasElement.getContext('2d');
+                
+                this.api = new PoseAPI('http://localhost:8088');
+                this.dashboard = new Dashboard();
+
+                this.setLoadingText('正在加载 3D 引擎');
+                try {
+                    this.humanModel = new HumanModel3D('modelCanvas');
+                    this.humanModel.init();
+                } catch (err) {
+                    console.error('Three.js error:', err);
+                }
+
+                this.setLoadingText('正在加载 MediaPipe');
+
+                if (typeof window.Pose === 'undefined') {
+                    this.setLoadingText('MediaPipe 加载失败，请刷新页面');
+                    return;
+                }
+
+                this.pose = new window.Pose({
+                    locateFile: function(file) {
+                        return 'https://cdn.jsdelivr.net/npm/@mediapipe/pose/' + file;
+                    }
+                });
+
+                this.pose.setOptions({
+                    modelComplexity: 1,
+                    smoothLandmarks: true,
+                    enableSegmentation: false,
+                    minDetectionConfidence: 0.5,
+                    minTrackingConfidence: 0.5
+                });
+
+                this.pose.onResults(function(results) { self.handleResults(results); });
+
+                this.setLoadingText('正在启动摄像头');
+
+                if (typeof window.Camera === 'undefined') {
+                    this.setLoadingText('Camera 加载失败，请刷新页面');
+                    return;
+                }
+
+                this.camera = new window.Camera(this.videoElement, {
+                    onFrame: function() {
+                        return self.pose.send({ image: self.videoElement });
+                    },
+                    width: 1280,
+                    height: 720
+                });
+
+                this.camera.start()
+                    .then(function() {
+                        self.hideLoading();
+                    })
+                    .catch(function(err) {
+                        self.showCameraError(err);
+                    });
+
+                window.addEventListener('resize', function() {
+                    if (self.humanModel) {
+                        self.humanModel.resize();
+                    }
+                });
+            };
+
+            PoseApp.prototype.handleResults = function(results) {
+                if (!results.poseLandmarks) {
+                    this.updateStatus(false);
+                    return;
+                }
+
+                this.updateStatus(true);
+                this.canvasElement.width = this.videoElement.videoWidth;
+                this.canvasElement.height = this.videoElement.videoHeight;
+
+                if (this.showSkeleton) {
+                    this.drawSkeleton(results.poseLandmarks);
+                }
+
+                var keypoints = this.convertLandmarks(results.poseLandmarks);
+                this.currentKeypoints = keypoints;
+
+                var angles = PoseUtils.calculateAngles(keypoints);
+                var dashboardResult = this.dashboard.update(angles);
+
+                if (this.humanModel) {
+                    this.humanModel.updateFromLandmarks(keypoints);
+                    if (dashboardResult.issues && dashboardResult.issues.length > 0) {
+                        this.humanModel.highlightProblemAreas(dashboardResult.issues);
+                    }
+                }
+            };
+
+            PoseApp.prototype.convertLandmarks = function(landmarks) {
+                var names = [
+                    'nose', 'left_eye_inner', 'left_eye', 'left_eye_outer',
+                    'right_eye_inner', 'right_eye', 'right_eye_outer',
+                    'left_ear', 'right_ear', 'mouth_left', 'mouth_right',
+                    'left_shoulder', 'right_shoulder', 'left_elbow', 'right_elbow',
+                    'left_wrist', 'right_wrist', 'left_pinky', 'right_pinky',
+                    'left_index', 'right_index', 'left_thumb', 'right_thumb',
+                    'left_hip', 'right_hip', 'left_knee', 'right_knee',
+                    'left_ankle', 'right_ankle', 'left_heel', 'right_heel',
+                    'left_foot_index', 'right_foot_index'
+                ];
+
+                return landmarks.map(function(l, i) {
+                    return {
+                        name: names[i] || 'landmark_' + i,
+                        x: l.x,
+                        y: l.y,
+                        z: l.z || 0,
+                        visibility: l.visibility || 1
+                    };
+                });
+            };
+
+            PoseApp.prototype.drawSkeleton = function(landmarks) {
+                var ctx = this.canvasCtx;
+                var w = this.canvasElement.width;
+                var h = this.canvasElement.height;
+
+                ctx.clearRect(0, 0, w, h);
+
+                ctx.strokeStyle = 'rgba(99, 102, 241, 0.8)';
+                ctx.lineWidth = 3;
+                ctx.lineCap = 'round';
+
+                PoseUtils.POSE_CONNECTIONS.forEach(function(conn) {
+                    var p1 = landmarks[conn[0]];
+                    var p2 = landmarks[conn[1]];
+                    if (p1 && p2 && p1.visibility > 0.5 && p2.visibility > 0.5) {
+                        ctx.beginPath();
+                        ctx.moveTo(p1.x * w, p1.y * h);
+                        ctx.lineTo(p2.x * w, p2.y * h);
+                        ctx.stroke();
+                    }
+                });
+
+                landmarks.forEach(function(l, i) {
+                    if (l.visibility > 0.5) {
+                        ctx.beginPath();
+                        ctx.arc(l.x * w, l.y * h, 5, 0, Math.PI * 2);
+                        ctx.fillStyle = 'rgba(139, 92, 246, 0.9)';
+                        ctx.fill();
+                        ctx.strokeStyle = 'rgba(255, 255, 255, 0.8)';
+                        ctx.lineWidth = 2;
+                        ctx.stroke();
+                    }
+                });
+            };
+
+            PoseApp.prototype.updateStatus = function(detected) {
+                var dot = document.getElementById('statusDot');
+                var text = document.getElementById('statusText');
+                
+                if (detected) {
+                    dot.className = 'status-dot';
+                    text.textContent = '检测中';
+                } else {
+                    dot.className = 'status-dot warning';
+                    text.textContent = '等待检测';
+                }
+            };
+
+            PoseApp.prototype.toggleSkeleton = function() {
+                this.showSkeleton = !this.showSkeleton;
+                var btn = document.getElementById('skeletonBtn');
+                btn.classList.toggle('active', this.showSkeleton);
+                btn.textContent = this.showSkeleton ? '显示骨骼' : '隐藏骨骼';
+            };
+
+            PoseApp.prototype.switchCamera = function() {
+                this.facingMode = this.facingMode === 'user' ? 'environment' : 'user';
+                if (this.camera) {
+                    this.camera.stop();
+                }
+                this.init();
+            };
+
+            PoseApp.prototype.setModelView = function(view) {
+                if (this.humanModel) {
+                    this.humanModel.setView(view);
+                }
+                document.querySelectorAll('.model-btn').forEach(function(btn) {
+                    btn.classList.remove('active');
+                });
+                event.target.classList.add('active');
+            };
+
+            PoseApp.prototype.resetModelView = function() {
+                if (this.humanModel) {
+                    this.humanModel.resetView();
+                }
+                document.querySelectorAll('.model-btn').forEach(function(btn) {
+                    btn.classList.remove('active');
+                });
+                document.querySelector('.model-btn').classList.add('active');
+            };
+
+            PoseApp.prototype.captureAndAnalyze = function() {
+                if (this.currentKeypoints.length === 0) {
+                    alert('请先确保检测到人体');
+                    return;
+                }
+                var self = this;
+                this.api.analyze(this.currentKeypoints, 1280, 720)
+                    .then(function(result) {
+                        console.log('Analysis result:', result);
+                        alert('分析完成！综合评分: ' + (result.score || 0));
+                    })
+                    .catch(function(err) {
+                        console.error('Analysis error:', err);
+                        alert('分析失败，请检查后端服务');
+                    });
+            };
+
+            return PoseApp;
+        })();
+
+        var app = new PoseApp();
+        window.app = app;
+
+        window.addEventListener('load', function() {
+            setTimeout(function() { app.init(); }, 200);
+        });
+    </script>
+</body>
+</html>
