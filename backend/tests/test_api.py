@@ -185,7 +185,6 @@ class TestAnalyzeEndpoint:
 
 
 class TestHistoryEndpoint:
-    """Test history API endpoint."""
 
     def test_get_history(self):
         """Test getting analysis history."""
@@ -207,6 +206,207 @@ class TestHistoryEndpoint:
         """Test history rejects invalid limit."""
         response = client.get("/api/v1/history?limit=-1")
         assert response.status_code == 422
+
+
+class TestFrontViewCalculation:
+    """Test front view calculation with relative proportions."""
+
+    def test_analyze_returns_front_view(self):
+        """Test analyze endpoint returns front_view data."""
+        payload = {
+            "keypoints": [
+                {"name": "nose", "x": 0.5, "y": 0.1, "confidence": 0.9},
+                {"name": "left_shoulder", "x": 0.4, "y": 0.3, "confidence": 0.9},
+                {"name": "right_shoulder", "x": 0.6, "y": 0.3, "confidence": 0.9},
+                {"name": "left_hip", "x": 0.4, "y": 0.6, "confidence": 0.9},
+                {"name": "right_hip", "x": 0.6, "y": 0.6, "confidence": 0.9}
+            ],
+            "image_width": 1280,
+            "image_height": 720
+        }
+        
+        response = client.post("/api/v1/analyze", json=payload)
+        
+        assert response.status_code == 200
+        data = response.json()
+        assert "front_view" in data
+        assert data["front_view"] is not None
+        assert "shoulder" in data["front_view"]
+        assert "hip" in data["front_view"]
+        assert "head" in data["front_view"]
+
+    def test_front_view_shoulderdiff(self):
+        """Test front_view contains shoulder diff percentage."""
+        payload = {
+            "keypoints": [
+                {"name": "nose", "x": 0.5, "y": 0.1, "confidence": 0.9},
+                {"name": "left_shoulder", "x": 0.4, "y": 0.3, "confidence": 0.9},
+                {"name": "right_shoulder", "x": 0.6, "y": 0.3, "confidence": 0.9},
+                {"name": "left_hip", "x": 0.4, "y": 0.6, "confidence": 0.9},
+                {"name": "right_hip", "x": 0.6, "y": 0.6, "confidence": 0.9}
+            ],
+            "image_width": 1280,
+            "image_height": 720
+        }
+        
+        response = client.post("/api/v1/analyze", json=payload)
+        data = response.json()
+        
+        shoulder = data["front_view"]["shoulder"]
+        assert "diff" in shoulder
+        assert "left" in shoulder
+        assert "right" in shoulder
+        assert shoulder["unit"] == "%"
+
+    def test_front_view_hipdiff(self):
+        """Test front_view contains hip diff percentage."""
+        payload = {
+            "keypoints": [
+                {"name": "nose", "x": 0.5, "y": 0.1, "confidence": 0.9},
+                {"name": "left_shoulder", "x": 0.4, "y": 0.3, "confidence": 0.9},
+                {"name": "right_shoulder", "x": 0.6, "y": 0.3, "confidence": 0.9},
+                {"name": "left_hip", "x": 0.4, "y": 0.6, "confidence": 0.9},
+                {"name": "right_hip", "x": 0.6, "y": 0.6, "confidence": 0.9}
+            ],
+            "image_width": 1280,
+            "image_height": 720
+        }
+        
+        response = client.post("/api/v1/analyze", json=payload)
+        data = response.json()
+        
+        hip = data["front_view"]["hip"]
+        assert "diff" in hip
+        assert hip["unit"] == "%"
+
+    def test_front_view_head_offset(self):
+        """Test front_view contains head offset."""
+        payload = {
+            "keypoints": [
+                {"name": "nose", "x": 0.5, "y": 0.1, "confidence": 0.9},
+                {"name": "left_shoulder", "x": 0.5, "y": 0.3, "confidence": 0.9},
+                {"name": "right_shoulder", "x": 0.5, "y": 0.3, "confidence": 0.9},
+                {"name": "left_hip", "x": 0.5, "y": 0.6, "confidence": 0.9},
+                {"name": "right_hip", "x": 0.5, "y": 0.6, "confidence": 0.9}
+            ],
+            "image_width": 1280,
+            "image_height": 720
+        }
+        
+        response = client.post("/api/v1/analyze", json=payload)
+        data = response.json()
+        
+        head = data["front_view"]["head"]
+        assert "offset" in head
+        assert head["unit"] == "pixel"
+
+
+class TestSideViewCalculation:
+    """Test side view calculation."""
+
+    def test_analyze_returns_side_view(self):
+        """Test analyze endpoint returns side_view data."""
+        payload = {
+            "keypoints": [
+                {"name": "nose", "x": 0.5, "y": 0.1, "confidence": 0.9},
+                {"name": "left_shoulder", "x": 0.4, "y": 0.3, "confidence": 0.9},
+                {"name": "right_shoulder", "x": 0.6, "y": 0.3, "confidence": 0.9},
+                {"name": "left_hip", "x": 0.4, "y": 0.6, "confidence": 0.9},
+                {"name": "right_hip", "x": 0.6, "y": 0.6, "confidence": 0.9},
+                {"name": "left_ear", "x": 0.4, "y": 0.05, "confidence": 0.9},
+                {"name": "right_ear", "x": 0.6, "y": 0.05, "confidence": 0.9}
+            ],
+            "image_width": 1280,
+            "image_height": 720
+        }
+        
+        response = client.post("/api/v1/analyze", json=payload)
+        
+        assert response.status_code == 200
+        data = response.json()
+        assert "side_view" in data
+        assert data["side_view"] is not None
+        assert "neck" in data["side_view"]
+        assert "spine" in data["side_view"]
+        assert "hip" in data["side_view"]
+
+    def test_side_view_angles(self):
+        """Test side_view contains angle data."""
+        payload = {
+            "keypoints": [
+                {"name": "nose", "x": 0.5, "y": 0.1, "confidence": 0.9},
+                {"name": "left_shoulder", "x": 0.4, "y": 0.3, "confidence": 0.9},
+                {"name": "right_shoulder", "x": 0.6, "y": 0.3, "confidence": 0.9},
+                {"name": "left_hip", "x": 0.4, "y": 0.6, "confidence": 0.9},
+                {"name": "right_hip", "x": 0.6, "y": 0.6, "confidence": 0.9}
+            ],
+            "image_width": 1280,
+            "image_height": 720
+        }
+        
+        response = client.post("/api/v1/analyze", json=payload)
+        data = response.json()
+        
+        neck = data["side_view"]["neck"]
+        assert "angle" in neck
+        assert neck["unit"] == "degree"
+        
+        spine = data["side_view"]["spine"]
+        assert "angle" in spine
+        assert spine["unit"] == "degree"
+        
+        hip = data["side_view"]["hip"]
+        assert "angle" in hip
+        assert hip["unit"] == "degree"
+
+
+class TestDatabaseStorage:
+    """Test database storage of analysis records."""
+
+    def test_analyze_stores_to_database(self):
+        """Test that analyze stores record to database."""
+        payload = {
+            "keypoints": [
+                {"name": "nose", "x": 0.5, "y": 0.1, "confidence": 0.9},
+                {"name": "left_shoulder", "x": 0.4, "y": 0.3, "confidence": 0.9},
+                {"name": "right_shoulder", "x": 0.6, "y": 0.3, "confidence": 0.9},
+                {"name": "left_hip", "x": 0.4, "y": 0.6, "confidence": 0.9},
+                {"name": "right_hip", "x": 0.6, "y": 0.6, "confidence": 0.9}
+            ],
+            "image_width": 1280,
+            "image_height": 720
+        }
+        
+        response = client.post("/api/v1/analyze", json=payload)
+        assert response.status_code == 200
+        
+        history_response = client.get("/api/v1/history?limit=1")
+        history_data = history_response.json()
+        
+        assert history_data["total"] >= 1
+
+    def test_history_returns_front_view(self):
+        """Test that history returns front_view data."""
+        payload = {
+            "keypoints": [
+                {"name": "nose", "x": 0.5, "y": 0.1, "confidence": 0.9},
+                {"name": "left_shoulder", "x": 0.4, "y": 0.3, "confidence": 0.9},
+                {"name": "right_shoulder", "x": 0.6, "y": 0.3, "confidence": 0.9},
+                {"name": "left_hip", "x": 0.4, "y": 0.6, "confidence": 0.9},
+                {"name": "right_hip", "x": 0.6, "y": 0.6, "confidence": 0.9}
+            ],
+            "image_width": 1280,
+            "image_height": 720
+        }
+        
+        client.post("/api/v1/analyze", json=payload)
+        
+        history_response = client.get("/api/v1/history?limit=1")
+        history_data = history_response.json()
+        
+        if history_data["items"]:
+            item = history_data["items"][0]
+            assert "front_view" in item
 
 
 if __name__ == "__main__":

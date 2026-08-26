@@ -97,6 +97,67 @@ def calculate_pelvic_tilt(keypoints: List[Dict]) -> float:
     return round(angle, 1)
 
 
+def calculate_front_view(keypoints: List[Dict]) -> Dict:
+    """Calculate front view metrics using relative proportions (B方案).
+    
+    diff% = (left - right) / ((left + right) / 2) * 100
+    """
+    left_shoulder = get_keypoint_by_name(keypoints, 'left_shoulder')
+    right_shoulder = get_keypoint_by_name(keypoints, 'right_shoulder')
+    left_hip = get_keypoint_by_name(keypoints, 'left_hip')
+    right_hip = get_keypoint_by_name(keypoints, 'right_hip')
+    nose = get_keypoint_by_name(keypoints, 'nose')
+    
+    def calc_diff_percent(left_val, right_val):
+        avg = (left_val + right_val) / 2
+        if avg == 0:
+            return 0
+        return round((left_val - right_val) / avg * 100, 2)
+    
+    shoulder_diff = calc_diff_percent(left_shoulder[1], right_shoulder[1])
+    hip_diff = calc_diff_percent(left_hip[1], right_hip[1])
+    
+    shoulder_center = (left_shoulder[0] + right_shoulder[0]) / 2
+    head_offset = round((nose[0] - shoulder_center), 2)
+    
+    return {
+        "shoulder": {
+            "left": round(left_shoulder[1], 2),
+            "right": round(right_shoulder[1], 2),
+            "diff": shoulder_diff,
+            "unit": "%"
+        },
+        "hip": {
+            "left": round(left_hip[1], 2),
+            "right": round(right_hip[1], 2),
+            "diff": hip_diff,
+            "unit": "%"
+        },
+        "head": {
+            "offset": head_offset,
+            "unit": "pixel"
+        }
+    }
+
+
+def calculate_side_view(keypoints: List[Dict]) -> Dict:
+    """Calculate side view metrics (angles)."""
+    return {
+        "neck": {
+            "angle": calculate_neck_angle(keypoints),
+            "unit": "degree"
+        },
+        "spine": {
+            "angle": calculate_spine_curvature(keypoints),
+            "unit": "degree"
+        },
+        "hip": {
+            "angle": calculate_pelvic_tilt(keypoints),
+            "unit": "degree"
+        }
+    }
+
+
 def calculate_all_angles(keypoints: List[Dict]) -> Dict[str, float]:
     """Calculate all posture angles."""
     return {
@@ -106,4 +167,12 @@ def calculate_all_angles(keypoints: List[Dict]) -> Dict[str, float]:
         'pelvic_tilt': calculate_pelvic_tilt(keypoints),
         'knee_angle_left': 0,
         'knee_angle_right': 0,
+    }
+
+
+def calculate_all_views(keypoints: List[Dict]) -> Dict:
+    """Calculate all view metrics."""
+    return {
+        'front_view': calculate_front_view(keypoints),
+        'side_view': calculate_side_view(keypoints),
     }

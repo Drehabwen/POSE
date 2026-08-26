@@ -48,6 +48,8 @@ class AnalyzeResponse(BaseModel):
     suggestion: str
     issues: List[Issue] = []
     meta: AnalysisMeta
+    front_view: Optional[Dict[str, Any]] = None
+    side_view: Optional[Dict[str, Any]] = None
 
 
 class HistoryItem(BaseModel):

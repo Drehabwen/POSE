@@ -49,3 +49,14 @@ yarn-error.log*
 # Temporary files
 *.tmp
 *.temp
+
+# Local agent tooling
+.trae/
+.agents/
+.claude/
+.codex-runtime/
+
+# Databases (local data)
+*.db
+*.sqlite
+*.sqlite3

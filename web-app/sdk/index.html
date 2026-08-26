@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>POSE SDK Demo</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #111827;
+      color: #f9fafb;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    
+    h1 { text-align: center; margin-bottom: 20px; }
+    
+    .demo-container { max-width: 1400px; margin: 0 auto; }
+    
+    pose-analyzer {
+      height: 80vh;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    }
+    
+    .event-log {
+      margin-top: 20px;
+      padding: 16px;
+      background: #1f2937;
+      border-radius: 12px;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+    
+    .event-log h3 {
+      font-size: 14px;
+      color: #9ca3af;
+      margin-bottom: 12px;
+    }
+    
+    .event-log pre {
+      font-size: 12px;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-container">
+    <h1>🎯 POSE Web Component Demo</h1>
+    
+    <pose-analyzer
+      api-url="http://127.0.0.1:8088"
+      theme="dark"
+      show-history="true"
+    ></pose-analyzer>
+    
+    <div class="event-log">
+      <h3>📊 事件日志</h3>
+      <pre id="eventOutput">等待分析结果...</pre>
+    </div>
+  </div>
+  
+  <script type="module" src="src/index.js"></script>
+  <script>
+    document.querySelector('pose-analyzer')
+      .addEventListener('pose-analyzed', (e) => {
+        document.getElementById('eventOutput').textContent = JSON.stringify(e.detail, null, 2);
+      });
+  </script>
+</body>
+</html>
